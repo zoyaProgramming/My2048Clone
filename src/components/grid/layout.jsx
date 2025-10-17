@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useReducer, useRef, useState, } from "react";
 import { T } from "../test";
-
+import Game from "../game";
 let animations = [];
 
 
@@ -26,7 +26,7 @@ function Tile({ value, setA, css, index , refreshState, setRefresh}) {
   if (value !== undefined) {
     let color = `rgb(${255},${228/Math.log2(value)}, ${200/Math.log2(value)})`;
     return (
-      <div id = {Math.random()} key={Math.random()} ref={myRef} onKeyUp={() => { }} className={"inner-div--square" + s + " light"} onClick={() => {
+      <div id = {Math.random()} key={Math.random()} ref={myRef} onKeyUp={() => { }} className={"inner-div--square light"} onClick={() => {
 
       }} style ={{backgroundColor: color}}>
         <span>{value}</span>
@@ -58,8 +58,8 @@ function newArray() {
 function getIndexByCoordinates(x, y, size = 4) {
   return y * size + x;
 }
+
 function getCoordinatesByIndex(index, size) {
-  // the fuck is this 
   // returns an x + y position from an array index
   let x = index % size;
   return [x, Math.floor(index/ size)];
@@ -77,8 +77,6 @@ export default function Layout() {
   useDocument(state, setState, refreshState, setRefresh);
   let tiles = state.arr.map((tile, index) => {
     if (!tile) {
-      
-      
       return (<Tile index={index} refreshState={refreshState} setRefresh={setRefresh}></Tile>);
     } else {
       
@@ -87,11 +85,8 @@ export default function Layout() {
   })
   return (
     <>
-    <h1 className="h1--display-score">{state.score}</h1>
-    <button onClick={() => {setRefresh(refreshState + 1)}}> click me!!</button>
-    <div className="outer-div--square" >
-      {tiles}
-    </div></>
+    <Game/>
+    </>
   );
 }
 
@@ -112,8 +107,6 @@ function useDocument(state, setState, refresh, setRefresh) {
       animations.map((ref, index) => {
         if (ref.ref.current == null) {
           return null;
-       
-        
         } else if (ref && !isNaN(stateAfterMovement.transf[index])) {
           
           function getChangePixels(destinationIndex){
@@ -152,7 +145,6 @@ function useDocument(state, setState, refresh, setRefresh) {
         }
       });
       setTimeout(() => {
-        
        let stateWithNewTiles = getRandomTilesLocation(stateAfterMovement, setState);
 
         setState(stateWithNewTiles );
@@ -539,6 +531,12 @@ function getMoveUp(inp, setState, type) {
 
 
 function createOrderedArray(arr, start, x, y) {
+  // normally, the game board array just stores all the values in order 
+  // of position on the board
+  // when moving tiles in a certain direction, you want to move the row/column closest to the
+  // destination first, and move the row/column farthest from the destination last  
+  // this function orders the indexes in terms of these directions
+  // 
   let q = []
   
   if(start == 0){ // right to left, up to down
@@ -546,7 +544,6 @@ function createOrderedArray(arr, start, x, y) {
       {
         let len = q.length;
         if(x == 0){
-          
           q[len] = getIndexByCoordinates(0, i, 4);
           q[len+1] = getIndexByCoordinates(1, i, 4);
           q[len+2] = getIndexByCoordinates(2, i, 4);
