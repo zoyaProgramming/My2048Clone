@@ -70,7 +70,7 @@ export { MyContext };
 
 
 export default function Layout() {
-  let [arr, taken] = newArray();
+  /*let [arr, taken] = newArray();
   const [state, setState] = useState({ arr: arr, numFree: 14, taken: taken , score: 2});
   let [greatestState, setGreatestState] = useState(2);
   let [refreshState, setRefresh] = useState(0);
@@ -82,7 +82,7 @@ export default function Layout() {
       
       return (<Tile index={index} value={tile.val} css={tile.css ? tile.css : []}></Tile>)
     }
-  })
+  })*/
   return (
     <>
     <Game/>
